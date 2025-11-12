@@ -1,21 +1,26 @@
-//
-//  ContentView.swift
-//  cca-weatherapp
-//
-//  Created by Harun Dalkiran on 19.10.25.
-//
-
 import SwiftUI
+import CoreLocation
 
 struct ContentView: View {
+    @StateObject private var settingsViewModel = SettingsViewModel()
+    
+    init() {
+        let settingsVM = SettingsViewModel()
+        _settingsViewModel = StateObject(wrappedValue: settingsVM)
+    }
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            LocationView(weatherViewModel: WeatherViewModel(settingsViewModel: settingsViewModel))
+                .tabItem {
+                    Label("Location", systemImage: "location.fill")
+                }
+            
+            FavoritesView(settingsViewModel: settingsViewModel)
+                .tabItem {
+                    Label("Favorites", systemImage: "star.fill")
+                }
         }
-        .padding()
     }
 }
 
